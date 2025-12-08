@@ -1,0 +1,111 @@
+/* 
+ * Rosé Pine Theme
+ * https://rosepinetheme.com/palette/
+ * 
+ * All natural pine, faux fur and a bit of soho vibes for the classy minimalist.
+ * 3 variants: main, moon, dawn
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ROSÉ PINE (MAIN) - Default dark variant
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root,
+[data-theme="main"] {
+  /* Backgrounds */
+  --rp-base: #191724;
+  --rp-surface: #1f1d2e;
+  --rp-overlay: #26233a;
+
+  /* Foregrounds */
+  --rp-muted: #6e6a86;
+  --rp-subtle: #908caa;
+  --rp-text: #e0def4;
+
+  /* Accent Colors */
+  --rp-love: #eb6f92;
+  --rp-gold: #f6c177;
+  --rp-rose: #ebbcba;
+  --rp-pine: #31748f;
+  --rp-foam: #9ccfd8;
+  --rp-iris: #c4a7e7;
+
+  /* Highlights */
+  --rp-highlight-low: #21202e;
+  --rp-highlight-med: #403d52;
+  --rp-highlight-high: #524f67;
+
+  /* Semantic Aliases */
+  --rp-bg-primary: var(--rp-base);
+  --rp-bg-secondary: var(--rp-surface);
+  --rp-bg-tertiary: var(--rp-overlay);
+  --rp-fg-primary: var(--rp-text);
+  --rp-fg-secondary: var(--rp-subtle);
+  --rp-fg-muted: var(--rp-muted);
+  --rp-accent-primary: var(--rp-rose);
+  --rp-accent-secondary: var(--rp-iris);
+  --rp-error: var(--rp-love);
+  --rp-warning: var(--rp-gold);
+  --rp-success: var(--rp-pine);
+  --rp-info: var(--rp-foam);
+  --rp-link: var(--rp-iris);
+  --rp-border: var(--rp-highlight-high);
+  --rp-selection: var(--rp-highlight-med);
+  --rp-cursor-line: var(--rp-highlight-low);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ROSÉ PINE MOON - Darker variant with more contrast
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme="moon"] {
+  /* Backgrounds */
+  --rp-base: #232136;
+  --rp-surface: #2a273f;
+  --rp-overlay: #393552;
+
+  /* Foregrounds */
+  --rp-muted: #6e6a86;
+  --rp-subtle: #908caa;
+  --rp-text: #e0def4;
+
+  /* Accent Colors */
+  --rp-love: #eb6f92;
+  --rp-gold: #f6c177;
+  --rp-rose: #ea9a97;
+  --rp-pine: #3e8fb0;
+  --rp-foam: #9ccfd8;
+  --rp-iris: #c4a7e7;
+
+  /* Highlights */
+  --rp-highlight-low: #2a283e;
+  --rp-highlight-med: #44415a;
+  --rp-highlight-high: #56526e;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ROSÉ PINE DAWN - Light variant
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme="dawn"] {
+  /* Backgrounds */
+  --rp-base: #faf4ed;
+  --rp-surface: #fffaf3;
+  --rp-overlay: #f2e9e1;
+
+  /* Foregrounds */
+  --rp-muted: #9893a5;
+  --rp-subtle: #797593;
+  --rp-text: #575279;
+
+  /* Accent Colors */
+  --rp-love: #b4637a;
+  --rp-gold: #ea9d34;
+  --rp-rose: #d7827e;
+  --rp-pine: #286983;
+  --rp-foam: #56949f;
+  --rp-iris: #907aa9;
+
+  /* Highlights */
+  --rp-highlight-low: #f4ede8;
+  --rp-highlight-med: #dfdad9;
+  --rp-highlight-high: #cecacd;
+}
+
