@@ -5,6 +5,7 @@ export interface PublicUser {
   id: string;
   firstName: string;
   lastName: string;
+  isAdmin: boolean;
   avatarUrl: string | null;
 }
 

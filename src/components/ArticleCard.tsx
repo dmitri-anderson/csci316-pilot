@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import type { Article } from '../types';
 
 interface ArticleCardProps {
@@ -12,7 +13,7 @@ export default function ArticleCard({ article, featured = false }: ArticleCardPr
     : article.body;
 
   return (
-    <article className={`article-card ${featured ? 'article-card--featured' : ''}`}>
+    <Link to={`/a/${article.id}`} className={`article-card ${featured ? 'article-card--featured' : ''}`}>
       {article.imageUrl && (
         <div className="article-card__image">
           <img src={article.imageUrl} alt={article.title} />
@@ -25,7 +26,6 @@ export default function ArticleCard({ article, featured = false }: ArticleCardPr
           by {article.author.firstName} {article.author.lastName}
         </p>
       </div>
-    </article>
+    </Link>
   );
 }
-

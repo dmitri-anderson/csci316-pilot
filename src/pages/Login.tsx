@@ -1,79 +1,75 @@
-import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { login } from '../services/auth';
-import type { LoginResponse } from '../types';
+import { useState, useEffect, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+import { login, clearError } from '../store/slices/authSlice';
+import './Auth.css';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [user, setUser] = useState<LoginResponse | null>(null);
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  
+  const { user, loading, error } = useAppSelector((state) => state.auth);
+
+  useEffect(() => {
+    // Clear any previous errors when component mounts
+    dispatch(clearError());
+  }, [dispatch]);
+
+  useEffect(() => {
+    // Redirect to home if already logged in
+    if (user) {
+      navigate('/');
+    }
+  }, [user, navigate]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    setError(null);
-
-    try {
-      const response = await login({ email, password });
-      setUser(response);
-      console.log('Login successful:', response);
-    } catch (err) {
-      setError('Invalid email or password');
-      console.error('Login failed:', err);
-    } finally {
-      setLoading(false);
-    }
+    dispatch(login({ email, password }));
   };
 
-  if (user) {
-    return (
-      <div>
-        <h1>Welcome, {user.user.firstName}!</h1>
-        <p>You are logged in as {user.user.email}</p>
-      </div>
-    );
-  }
-
   return (
-    <div>
-      <h1>Login</h1>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            disabled={loading}
-          />
-        </div>
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            disabled={loading}
-          />
-        </div>
-        <button type="submit" disabled={loading}>
-          {loading ? 'Logging in...' : 'Login'}
-        </button>
-      </form>
-      <p style={{ marginTop: '1.5rem', textAlign: 'center', color: '#666' }}>
-        New here?{' '}
-        <Link to="/register" style={{ color: '#3b82f6', textDecoration: 'none', fontWeight: 500 }}>
-          Create an account
-        </Link>
-      </p>
+    <div className="auth-page">
+      <div className="auth-container">
+        <h1 className="auth-title">Login</h1>
+        {error && <p className="auth-error">{error}</p>}
+        <form onSubmit={handleSubmit} className="auth-form">
+          <div className="auth-field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              disabled={loading}
+              placeholder="you@example.com"
+            />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              disabled={loading}
+              placeholder="••••••••"
+            />
+          </div>
+          <button type="submit" className="auth-button" disabled={loading}>
+            {loading ? 'Logging in...' : 'Login'}
+          </button>
+        </form>
+        <p className="auth-footer">
+          New here?{' '}
+          <Link to="/register" className="auth-link">
+            Create an account
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }
-
